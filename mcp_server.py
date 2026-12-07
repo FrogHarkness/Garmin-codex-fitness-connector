@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import logging
+import os
+import sys
 import tempfile
 import time
 from contextlib import contextmanager
@@ -269,5 +271,22 @@ def strava_list_activities(
     })
 
 
+def run() -> None:
+    if not getattr(sys, "frozen", False):
+        mcp.run(transport="stdio")
+        return
+    # The MCP SDK puts its own text wrappers around the binary streams.
+    # Keep the original handles open for the desktop packager at shutdown.
+    original_input, original_output = sys.stdin, sys.stdout
+    with os.fdopen(os.dup(original_input.fileno()), "r", encoding="utf-8") as input_stream, os.fdopen(
+        os.dup(original_output.fileno()), "w", encoding="utf-8"
+    ) as output_stream:
+        try:
+            sys.stdin, sys.stdout = input_stream, output_stream
+            mcp.run(transport="stdio")
+        finally:
+            sys.stdin, sys.stdout = original_input, original_output
+
+
 if __name__ == "__main__":
-    mcp.run(transport="stdio")
+    run()
