@@ -1,0 +1,257 @@
+{
+  "activity_types": {
+    "path": "/activity-service/activity/activityTypes/simple",
+    "description": "List Garmin activity types and subtypes.",
+    "parameters": {}
+  },
+  "activity": {
+    "path": "/activity-service/activity/{activityId}",
+    "description": "Read a recorded activity including its summary, measurements and recorded splits.",
+    "parameters": {
+      "activityId": {"location": "path", "type": "integer", "required": true}
+    }
+  },
+  "activity_workouts": {
+    "path": "/activity-service/activity/{activityId}/workouts",
+    "description": "Read logged workout information associated with a recorded activity.",
+    "parameters": {
+      "activityId": {"location": "path", "type": "integer", "required": true}
+    }
+  },
+  "activities": {
+    "path": "/activitylist-service/activities/search/activities",
+    "description": "List recorded activities with offset pagination and optional inclusive local-date and activity filters.",
+    "parameters": {
+      "start": {"location": "query", "type": "integer", "required": false},
+      "limit": {"location": "query", "type": "integer", "required": false},
+      "favorite": {"location": "query", "type": "integer", "required": false},
+      "sortOrder": {"location": "query", "type": "string", "required": false},
+      "excludeChildren": {"location": "query", "type": "boolean", "required": false},
+      "sortBy": {"location": "query", "type": "string", "required": false},
+      "search": {"location": "query", "type": "string", "required": false},
+      "activityType": {"location": "query", "type": "string", "required": false},
+      "activitySubType": {"location": "query", "type": "string", "required": false},
+      "eventType": {"location": "query", "type": "string", "required": false},
+      "minDistance": {"location": "query", "type": "integer", "required": false},
+      "maxDistance": {"location": "query", "type": "integer", "required": false},
+      "minDuration": {"location": "query", "type": "integer", "required": false},
+      "maxDuration": {"location": "query", "type": "integer", "required": false},
+      "minElevation": {"location": "query", "type": "integer", "required": false},
+      "maxElevation": {"location": "query", "type": "integer", "required": false},
+      "startDate": {"location": "query", "type": "string", "required": false, "format": "date"},
+      "endDate": {"location": "query", "type": "string", "required": false, "format": "date"},
+      "upperLatitude": {"location": "query", "type": "number", "required": false},
+      "rightLongitude": {"location": "query", "type": "number", "required": false},
+      "lowerLatitude": {"location": "query", "type": "number", "required": false},
+      "leftLongitude": {"location": "query", "type": "number", "required": false},
+      "lowerMaxDepth": {"location": "query", "type": "integer", "required": false},
+      "upperMaxDepth": {"location": "query", "type": "integer", "required": false},
+      "decoDive": {"location": "query", "type": "boolean", "required": false},
+      "minElapsedDuration": {"location": "query", "type": "integer", "required": false},
+      "maxElapsedDuration": {"location": "query", "type": "integer", "required": false},
+      "minBottomTime": {"location": "query", "type": "integer", "required": false},
+      "maxBottomTime": {"location": "query", "type": "integer", "required": false},
+      "minAvgPower": {"location": "query", "type": "integer", "required": false},
+      "excludedActivitySubType": {"location": "query", "type": "array", "required": false, "items": {"type": "string"}},
+      "requiredField": {"location": "query", "type": "array", "required": false, "items": {"type": "string"}}
+    }
+  },
+  "heart_rate_zones": {
+    "path": "/biometric-service/heartRateZones/v2",
+    "description": "Read configured heart-rate zones with the option to include default zones.",
+    "parameters": {
+      "generateDefaults": {"location": "query", "type": "boolean", "required": false}
+    }
+  },
+  "activity_download": {
+    "path": "/download-service/files/activity/{activityId}",
+    "description": "Download the original activity archive, typically containing a FIT file.",
+    "binary": true,
+    "parameters": {
+      "activityId": {"location": "path", "type": "integer", "required": true}
+    }
+  },
+  "fitness_age": {
+    "path": "/fitnessage-service/fitnessage/v2/{calendarDate}",
+    "description": "Find the latest fitness-age estimate on or before the requested date.",
+    "parameters": {
+      "calendarDate": {"location": "path", "type": "string", "required": true, "format": "date"},
+      "fullHistoryScan": {"location": "query", "type": "boolean", "required": false}
+    }
+  },
+  "weight_goals": {
+    "path": "/goal-service/goal/user/effective/weightgoal/{startDate}/{endDate}",
+    "description": "Read effective weight goals over a date interval.",
+    "parameters": {
+      "startDate": {"location": "path", "type": "string", "required": true, "format": "date"},
+      "endDate": {"location": "path", "type": "string", "required": true, "format": "date"}
+    }
+  },
+  "hrv": {
+    "path": "/hrv-service/hrv/{calendarDate}",
+    "description": "Read heart-rate variability measurements for a calendar day.",
+    "parameters": {
+      "calendarDate": {"location": "path", "type": "string", "required": true, "format": "date"}
+    }
+  },
+  "hrv_summaries": {
+    "path": "/hrv-service/hrv/daily/{fromDate}/{toDate}",
+    "description": "Read daily heart-rate variability summaries across a date range.",
+    "parameters": {
+      "fromDate": {"location": "path", "type": "string", "required": true, "format": "date"},
+      "toDate": {"location": "path", "type": "string", "required": true, "format": "date"}
+    }
+  },
+  "vo2_max": {
+    "path": "/metrics-service/metrics/maxmet/daily/{startDate}/{endDate}",
+    "description": "Read recorded daily VO₂ max estimates with an optional sport filter.",
+    "parameters": {
+      "startDate": {"location": "path", "type": "string", "required": true, "format": "date"},
+      "endDate": {"location": "path", "type": "string", "required": true, "format": "date"},
+      "sport": {"location": "query", "type": "array", "required": false, "items": {"type": "string"}}
+    }
+  },
+  "food_logs": {
+    "path": "/nutrition-service/food/logs/{date}",
+    "description": "Read reported nutrition intake, goals and meal logs for a calendar day.",
+    "parameters": {
+      "includeGoals": {"location": "query", "type": "boolean", "required": false},
+      "includeNutrition": {"location": "query", "type": "boolean", "required": false},
+      "includeMedia": {"location": "query", "type": "boolean", "required": false},
+      "mealId": {"location": "query", "type": "integer", "required": false},
+      "date": {"location": "path", "type": "string", "required": true, "format": "date"}
+    }
+  },
+  "menstrual_cycle_summary": {
+    "path": "/periodichealth-service/menstrualcycle/summary/{calendarDate}",
+    "description": "Read the menstrual cycle summary for a calendar day.",
+    "parameters": {
+      "calendarDate": {"location": "path", "type": "string", "required": true, "format": "date"}
+    }
+  },
+  "menstrual_cycle_day": {
+    "path": "/periodichealth-service/menstrualcycle/dayview/{calendarDate}",
+    "description": "Read available cycle and reproductive-health entries for a calendar day.",
+    "parameters": {
+      "calendarDate": {"location": "path", "type": "string", "required": true, "format": "date"},
+      "todayDate": {"location": "query", "type": "string", "required": false, "format": "date"},
+      "reducedResponse": {"location": "query", "type": "boolean", "required": false},
+      "skipbm": {"location": "query", "type": "boolean", "required": false},
+      "includeAnalysis": {"location": "query", "type": "boolean", "required": false}
+    }
+  },
+  "sleep": {
+    "path": "/sleep-service/sleep/dailySleep",
+    "description": "Read available sleep details for a calendar day.",
+    "parameters": {
+      "date": {"location": "query", "type": "string", "required": false, "format": "date"}
+    }
+  },
+  "sleep_summaries": {
+    "path": "/sleep-service/sleep/dailySleepSummariesByDate",
+    "description": "Read daily sleep summaries across a date range.",
+    "max_days": 31,
+    "parameters": {
+      "startDate": {"location": "query", "type": "string", "required": false, "format": "date"},
+      "endDate": {"location": "query", "type": "string", "required": false, "format": "date"}
+    }
+  },
+  "profile_settings": {
+    "path": "/userprofile-service/userprofile/settings",
+    "description": "Read the authenticated Garmin profile settings.",
+    "parameters": {}
+  },
+  "hydration": {
+    "path": "/usersummary-service/stats/hydration/daily/{startDate}/{endDate}",
+    "description": "Read logged daily hydration across a date range.",
+    "max_days": 31,
+    "parameters": {
+      "startDate": {"location": "path", "type": "string", "required": true, "format": "date"},
+      "endDate": {"location": "path", "type": "string", "required": true, "format": "date"}
+    }
+  },
+  "steps": {
+    "path": "/usersummary-service/stats/steps/daily/{startDate}/{endDate}",
+    "description": "Read daily step totals across a date range.",
+    "max_days": 28,
+    "parameters": {
+      "startDate": {"location": "path", "type": "string", "required": true, "format": "date"},
+      "endDate": {"location": "path", "type": "string", "required": true, "format": "date"}
+    }
+  },
+  "stress": {
+    "path": "/usersummary-service/stats/stress/daily/{startDate}/{endDate}",
+    "description": "Read daily stress summaries across a date range.",
+    "max_days": 28,
+    "parameters": {
+      "startDate": {"location": "path", "type": "string", "required": true, "format": "date"},
+      "endDate": {"location": "path", "type": "string", "required": true, "format": "date"}
+    }
+  },
+  "daily_summary": {
+    "path": "/usersummary-service/usersummary/daily",
+    "description": "Read a day of activity and wellness totals such as steps, calories, stress and Body Battery.",
+    "parameters": {
+      "calendarDate": {"location": "query", "type": "string", "required": false, "format": "date"}
+    }
+  },
+  "daily_summaries": {
+    "path": "/usersummary-service/v2/dailysummaries",
+    "description": "Read daily wellness summaries across a date range.",
+    "max_days": 365,
+    "parameters": {
+      "startDate": {"location": "query", "type": "string", "required": false, "format": "date"},
+      "endDate": {"location": "query", "type": "string", "required": false, "format": "date"}
+    }
+  },
+  "weight_all": {
+    "path": "/weight-service/weight/all/{startDate}/{endDate}",
+    "description": "Read all recorded weight entries across an inclusive date range.",
+    "max_days": 364,
+    "parameters": {
+      "startDate": {"location": "path", "type": "string", "required": true, "format": "date"},
+      "endDate": {"location": "path", "type": "string", "required": true, "format": "date"}
+    }
+  },
+  "weight_measurements": {
+    "path": "/weight-service/weight/range/{startDate}/{endDate}",
+    "description": "Read daily weights and range summaries, with an option to return all entries per day.",
+    "parameters": {
+      "startDate": {"location": "path", "type": "string", "required": true, "format": "date"},
+      "endDate": {"location": "path", "type": "string", "required": true, "format": "date"},
+      "includeAll": {"location": "query", "type": "boolean", "required": false}
+    }
+  },
+  "body_battery": {
+    "path": "/wellness-service/wellness/bodyBattery/reports/daily",
+    "description": "Read daily Body Battery reports with optional per-day time buckets.",
+    "max_days": 31,
+    "parameters": {
+      "startDate": {"location": "query", "type": "string", "required": false, "format": "date"},
+      "endDate": {"location": "query", "type": "string", "required": false, "format": "date"},
+      "chunks": {"location": "query", "type": "integer", "required": false}
+    }
+  },
+  "spo2": {
+    "path": "/wellness-service/wellness/daily/spo2acclimation/{calendarDate}",
+    "description": "Read available oxygen saturation readings for a calendar day.",
+    "parameters": {
+      "calendarDate": {"location": "path", "type": "string", "required": true, "format": "date"}
+    }
+  },
+  "heart_rate": {
+    "path": "/wellness-service/wellness/dailyHeartRate",
+    "description": "Read recorded heart rate data for a calendar day.",
+    "parameters": {
+      "date": {"location": "query", "type": "string", "required": false, "format": "date"}
+    }
+  },
+  "wellness_activity_summaries": {
+    "path": "/wellnessactivity-service/activity/summary/range/{fromDate}/{untilDate}",
+    "description": "Read daily wellness activity summaries for an inclusive date range.",
+    "parameters": {
+      "fromDate": {"location": "path", "type": "string", "required": true, "format": "date"},
+      "untilDate": {"location": "path", "type": "string", "required": true, "format": "date"}
+    }
+  }
+}
