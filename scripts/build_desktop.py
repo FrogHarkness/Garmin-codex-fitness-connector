@@ -6,8 +6,10 @@ import queue
 import shutil
 import subprocess
 import sys
+import sysconfig
 import tempfile
 import threading
+from importlib.metadata import distributions
 from pathlib import Path
 
 
@@ -15,6 +17,37 @@ PROJECT = Path(__file__).resolve().parents[1]
 DIST = PROJECT / "dist"
 PRODUCT = "Personal Fitness Connector"
 ARCHIVE_PREFIX = "Personal-Fitness-Connector"
+LICENSE_PREFIXES = ("license", "copying", "notice", "copyright", "authors")
+
+
+def copy_notices(destination: Path) -> None:
+    shutil.copy2(PROJECT / "LICENSE", destination / "LICENSE")
+    notices = destination / "Third-Party Notices"
+    notices.mkdir(exist_ok=True)
+    for distribution in distributions():
+        for entry in distribution.files or ():
+            if entry.is_absolute() or ".." in entry.parts:
+                continue
+            info = next((part for part in entry.parts if part.endswith(".dist-info")), None)
+            if info is None:
+                continue
+            tail = entry.parts[entry.parts.index(info) + 1:]
+            if "licenses" in tail or entry.name.lower().startswith(LICENSE_PREFIXES):
+                target = notices.joinpath(info, *tail)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(distribution.locate_file(entry), target)
+
+    stdlib = Path(sysconfig.get_path("stdlib"))
+    base = Path(sys.base_prefix)
+    for source in (stdlib / "LICENSE.txt", base / "LICENSE.txt"):
+        if source.is_file():
+            shutil.copy2(source, notices / "Python-LICENSE.txt")
+            break
+
+    # Python's distributors put the Tk license alongside its demo resources.
+    for tcl_dir in (base / "lib", base / "tcl"):
+        for source in sorted(tcl_dir.glob("tk*/demos/license.terms")):
+            shutil.copy2(source, notices / "Tk-LICENSE.txt")
 
 
 def freeze(entry_point: str, name: str, workspace: Path, *, gui: bool) -> None:
@@ -100,6 +133,7 @@ def archive_macos(workspace: Path, archive: Path) -> None:
     executables = bundle / "Contents" / "MacOS"
     helper = executables / "fitness-mcp"
     shutil.copy2(workspace / "dist" / helper.name, helper)
+    copy_notices(bundle / "Contents" / "Resources")
     subprocess.run(["codesign", "--force", "--sign", "-", str(bundle)], check=True)
     subprocess.run(["codesign", "--verify", "--deep", "--strict", str(bundle)], check=True)
     check_mcp(helper)
@@ -114,6 +148,7 @@ def archive_windows(workspace: Path, archive: Path) -> None:
     folder = binaries / PRODUCT
     helper = folder / "fitness-mcp.exe"
     shutil.copy2(binaries / helper.name, helper)
+    copy_notices(folder)
     check_mcp(helper)
     subprocess.run([str(folder / f"{PRODUCT}.exe"), "--smoke-test"], check=True, timeout=45)
     shutil.make_archive(str(archive.with_suffix("")), "zip", binaries, PRODUCT)

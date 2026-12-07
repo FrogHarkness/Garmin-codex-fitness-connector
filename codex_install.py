@@ -17,7 +17,7 @@ PLUGIN_NAME = "personal-fitness-connector"
 MARKETPLACE_NAME = "personal-fitness-local"
 DISPLAY_NAME = "Personal Fitness Connector"
 DESCRIPTION = "Read personal Garmin data and imported Strava activities."
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 SCHEMA_ROOT = "https://agent-plugins.org/schemas/1.0.0/"
 
 
